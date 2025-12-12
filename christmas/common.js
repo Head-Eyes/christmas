@@ -6,6 +6,34 @@
  *  Lekérjük a tableselectort, és regisztrálunk egy change eseménykezelőt!
  */
 
+const tableselector= document.querySelector("#tableselector")
+tableselector.addEventListener('change', change)
+ 
+function change(e){
+ 
+    /**
+     * @type {HTMLInputElement}
+     */
+    const radio_butt = e.target
+ 
+    const hmtlsection = document.getElementById("htmlsection")
+    const jssection = document.getElementById("jssection")
+ 
+    if(radio_butt.checked == true){
+ 
+        const value = radio_butt.value
+ 
+        if(value == "htmlsection"){
+            hmtlsection.classList.remove('hide')
+            jssection.classList.add('hide')
+        }
+        else{
+            jssection.classList.remove('hide')
+            hmtlsection.classList.add('hide')
+        }
+ 
+    }
+}
 
 
 /**
@@ -35,7 +63,14 @@ function initCheckbox(checkboxElem){
  * @returns {void}
  */
 function changeCheckboxValue(checkbox){
-
+    const form = checkbox.parentElement.parentElement;
+    const mano2 = form.querySelector("#mano2");
+    const muszak2 = form.querySelector("#muszak2");
+ 
+    const enable = checkbox.checked === true;
+ 
+    mano2.disabled = !enable;
+    muszak2.disabled = !enable;
 }
 
 /**
@@ -49,6 +84,7 @@ function getSelectElement() {
     const select = htmlForm.querySelector('#manochooser');
     return select;
 }
+
 
 /**
  * 
@@ -81,7 +117,14 @@ function initSelect(arr) {
  */
 function createoption(selectElement, label, value = "") {
 
+    const option = document.createElement("option");
+    option.value = value;
+    option.innerText = label;
+    selectElement.appendChild(option);
+
 }
+
+ 
 
 /**
  * 
