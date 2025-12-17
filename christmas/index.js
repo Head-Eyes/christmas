@@ -1,1 +1,150 @@
-const e=document.createElement("div");e.id="jssection",document.body.appendChild(e);const t=document.createElement("table");e.appendChild(t),e.classList.add("hide");const n=document.createElement("thead");t.appendChild(n);const a=document.createElement("tr");n.appendChild(a);const o=["Osztály","Manó","Műszak"];for(const e of o){const t=document.createElement("th");t.innerText=e,a.appendChild(t)}const l=[{what:"Logisztika",who1:"Kovács Máté",shift1:"Délelöttös",who2:"Kovács József",shift2:"Délutános"},{what:"Könyvelés",who1:"Szabó Anna",shift1:"Éjszakai"},{what:"Játékfejlesztés",who1:"Varga Péter",shift1:"Délutános",who2:"Nagy Eszter",shift2:"Éjszakai"}];initSelect(l);const d=document.createElement("tbody");function renderTbody(e){const t=document.getElementById("jstbody");t.innerHTML="";for(const n of e){const e=document.createElement("tr");t.appendChild(e);const a=document.createElement("td");a.innerText=n.what,e.appendChild(a);const o=document.createElement("td");o.innerText=n.who1,e.appendChild(o);const l=document.createElement("td");if(l.innerText=n.shift1,e.appendChild(l),n.who2&&n.shift2){a.rowSpan=2;const e=document.createElement("tr");t.appendChild(e);const o=document.createElement("td");o.innerText=n.who2,e.appendChild(o);const l=document.createElement("td");l.innerText=n.shift2,e.appendChild(l)}}}d.id="jstbody",t.appendChild(d),renderTbody(l);const c=undefined,i=s([{id:"osztaly",label:"Osztály",name:"osztaly"},{id:"mano1",label:"Manó 1",name:"mano1"},{id:"muszak1",label:"Manó 1 műszak",name:"muszak1",type:"select",optionList:[{value:"1",label:"Délelöttös"},{value:"2",label:"Délutános"},{value:"3",label:"Éjszakai"}]},{id:"masodikmano",label:"Két manót veszek fel",name:"masodikmano",type:"checkbox"},{id:"mano2",label:"Manó 2",name:"mano2"},{id:"muszak2",label:"Manó 2 műszak",name:"muszak2",type:"select",optionList:[{value:"1",label:"Délelöttös"},{value:"2",label:"Délutános"},{value:"3",label:"Éjszakai"}]}]);function s(e){const t=document.createElement("form");t.id="jsform";for(const n of e)m(n,t);const n=document.createElement("button");return n.innerText="Hozzaadas",t.appendChild(n),t}function m(e,t){const n=document.createElement("div");if(t.appendChild(n),e.type&&"select"!=e.type){if("checkbox"==e.type){const t=document.createElement("input");t.id=e.id,t.name=e.name,t.type="checkbox",n.appendChild(t);const a=document.createElement("label");a.innerText=e.label,a.htmlFor=e.id,n.appendChild(a)}}else{const t=document.createElement("label");if(t.innerText=e.label,t.htmlFor=e.id,n.appendChild(t),n.appendChild(document.createElement("br")),e.type){if("select"===e.type){const t=document.createElement("select");t.id=e.id,n.appendChild(t);const a=document.createElement("option");a.innerText="Válassz műszakot!",a.value="",t.appendChild(a);for(const n of e.optionList){const e=document.createElement("option");e.innerText=n.label,e.value=n.value,t.appendChild(e)}}}else{const t=document.createElement("input");t.id=e.id,t.name=e.name,n.appendChild(t),n.appendChild(document.createElement("br"))}}const a=document.createElement("span");a.classList.add("error"),n.appendChild(a)}function r(e){let t=!0;if(""==e.value){const n=undefined;e.parentElement.querySelector(".error").innerText="Kötelező elem!",t=!1}return t}i.id="jsform",e.appendChild(i),i.addEventListener("submit",function(e){e.preventDefault();const t=e.target,n=t.querySelector("#osztaly"),a=t.querySelector("#mano1"),o=t.querySelector("#muszak1"),d=t.querySelector("#mano2"),c=t.querySelector("#muszak2"),i=t.querySelector("#masodikmano"),s=n.value,m=a.value,u=o.value,h=d.value,f=c.value;p(t);const E=undefined;if(r(n)&r(a)&r(o)){const e={};e.what=s,e.who1=m,e.shift1=mapMuszak(u),i.checked&&(e.who2=h,e.shift2=mapMuszak(f)),createNewElement(e,t,l)}});const u=undefined;function p(e){const t=e.querySelectorAll(".error");for(const e of t)e.innerText=""}document.getElementById("htmlform").addEventListener("submit",function(e){e.preventDefault();const t=e.target,n=t.querySelector("#manochooser"),a=t.querySelector("#manotev1"),o=t.querySelector("#manotev2");p(t);const l=undefined;if(r(n)&r(a)){const e=document.getElementById("htmltbody"),l=document.createElement("tr");e.appendChild(l);const d=document.createElement("td");d.innerText=n.value,l.appendChild(d);const c=document.createElement("td");if(c.innerText=a.value,l.appendChild(c),o.value){const e=document.createElement("td");e.innerText=o.value,l.appendChild(e)}else c.colSpan=2;t.reset()}}),initCheckbox(document.getElementById("jsform").querySelector("#masodikmano"));
+/**
+ * @typedef {{what:string,who1:string,shift1:string,who2?:string,shift2?:string}} RowData
+ */
+const l = [
+    {what:"Logisztika",who1:"Kovács Máté",shift1:"Délelöttös",who2:"Kovács József",shift2:"Délutános"},
+    {what:"Könyvelés",who1:"Szabó Anna",shift1:"Éjszakai"},
+    {what:"Játékfejlesztés",who1:"Varga Péter",shift1:"Délutános",who2:"Nagy Eszter",shift2:"Éjszakai"}
+];
+ 
+const e = document.createElement("div");
+e.id = "jssection";
+document.body.appendChild(e);
+ 
+const t = document.createElement("table");
+e.appendChild(t);
+e.classList.add("hide");
+ 
+const n = document.createElement("thead");
+t.appendChild(n);
+const a = document.createElement("tr");
+n.appendChild(a);
+["Osztály","Manó","Műszak"].forEach(text => {
+    const th = document.createElement("th");
+    th.innerText = text;
+    a.appendChild(th);
+});
+ 
+const d = document.createElement("tbody");
+d.id = "jstbody";
+t.appendChild(d);
+
+
+
+const i = document.createElement("form");
+i.id = "jsform";
+e.appendChild(i);
+
+const btn = document.createElement("button");
+btn.type = "submit";
+btn.innerText = "Felvétel";
+i.appendChild(btn);
+
+// Form mezők egyetlen ciklussal
+["osztaly:Osztály","mano1:Manó 1","muszak1:Manó 1 műszak","masodikmano:Két manót veszek fel","mano2:Manó 2","muszak2:Manó 2 műszak"]
+.forEach(field => {
+    const [id,label] = field.split(':');
+    createFormElement(i, id, label, id === "masodikmano" ? "checkbox" :
+                     id.includes("muszak") ? "select" : "text");
+});
+ 
+function createFormElement(form, id, label, type = "text") {
+    const div = document.createElement("div");
+    const lbl = document.createElement("label");
+    lbl.innerText = label;
+    lbl.htmlFor = id;
+   
+    let input;
+    if (type === "checkbox") {
+        input = document.createElement("input");
+        input.type = "checkbox";
+        div.append(input, lbl);
+    } else if (type === "select") {
+        input = document.createElement("select");
+        input.id = id;
+        ["","Délelöttös","Délutános","Éjszakai"].forEach(opt => {
+            const option = document.createElement("option");
+            option.value = opt || "";
+            option.innerText = opt || "Válassz!";
+            input.appendChild(option);
+        });
+        div.append(lbl, input);
+    } else {
+        input = document.createElement("input");
+        input.id = id;
+        div.append(lbl, input);
+    }
+   
+    const error = document.createElement("span");
+    error.className = "error";
+    div.appendChild(error);
+    form.appendChild(div);
+}
+ 
+function renderTbody(data) {
+    const tbodyEl = document.getElementById("jstbody");
+    tbodyEl.innerHTML = "";
+    data.forEach(row => {
+        const tr1 = document.createElement("tr");
+        const td1 = document.createElement("td");
+        td1.innerText = row.what;
+        tr1.appendChild(td1);
+        const td2 = document.createElement("td");
+        td2.innerText = row.who1;
+        tr1.appendChild(td2);
+        const td3 = document.createElement("td");
+        td3.innerText = row.shift1;
+        tr1.appendChild(td3);
+        tbodyEl.appendChild(tr1);
+       
+        if (row.who2 && row.shift2) {
+            td1.rowSpan = 2;
+            const tr2 = document.createElement("tr");
+            const td4 = document.createElement("td");
+            td4.innerText = row.who2;
+            tr2.appendChild(td4);
+            const td5 = document.createElement("td");
+            td5.innerText = row.shift2;
+            tr2.appendChild(td5);
+            tbodyEl.appendChild(tr2);
+        }
+    });
+}
+ 
+i.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const formEl = e.target;
+    formEl.querySelectorAll('.error').forEach(el => el.innerText = '');
+   
+    const values = {};
+    formEl.querySelectorAll('input,select').forEach(input => {
+        values[input.id] = input.value;
+    });
+   
+    if (!values.osztaly || !values.mano1 || !values.muszak1) return;
+   
+    const newRow = {
+        what: values.osztaly,
+        who1: values.mano1,
+        shift1: values.muszak1
+    };
+   
+    if (formEl.querySelector("#masodikmano").checked && values.mano2 && values.muszak2) {
+        newRow.who2 = values.mano2;
+        newRow.shift2 = values.muszak2;
+    }
+   
+    l.push(newRow);
+    renderTbody(l);
+    formEl.reset();
+});
+ 
+document.getElementById("masodikmano").addEventListener("change", function() {
+    const show = this.checked;
+    ["mano2","muszak2"].forEach(id => {
+        const el = document.getElementById(id)?.closest("div");
+        if (el) el.style.display = show ? "" : "none";
+    });
+});
+ 
+renderTbody(l);
